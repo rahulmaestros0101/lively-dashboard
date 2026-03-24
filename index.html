@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LIVELY — Founder OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0A0A0A;
+  --bg2: #111111;
+  --bg3: #181818;
+  --bg4: #202020;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --accent: #cc00cc;
+  --accent2: #FFE5FF;
+  --accent-dim: rgba(204,0,204,0.15);
+  --accent-glow: rgba(204,0,204,0.08);
+  --text: #FFFFFF;
+  --text2: #999999;
+  --text3: #555555;
+  --green: #00cc7a;
+  --green-bg: rgba(0,204,122,0.1);
+  --amber: #f5a623;
+  --amber-bg: rgba(245,166,35,0.1);
+  --red: #ff4444;
+  --red-bg: rgba(255,68,68,0.1);
+  --blue: #4488ff;
+  --blue-bg: rgba(68,136,255,0.1);
+  --purple: #9966ff;
+  --purple-bg: rgba(153,102,255,0.1);
+  --radius: 10px;
+  --radius-lg: 14px;
+  --mono: 'DM Mono', monospace;
+  --display: 'Syne', sans-serif;
+  --body: 'DM Sans', sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 14px; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 220px;
+  min-width: 220px;
+  height: 100vh;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow-y: auto;
+  position: sticky;
+  top: 0;
+}
+
+.sidebar-logo {
+  padding: 24px 20px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.sidebar-logo .word {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: var(--accent2);
+}
+.sidebar-logo .sub {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: 0.08em;
+  margin-top: 3px;
+}
+
+.nav-section {
+  padding: 16px 12px 8px;
+}
+.nav-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: var(--text3);
+  text-transform: uppercase;
+  padding: 0 8px;
+  margin-bottom: 6px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 13px;
+  font-weight: 400;
+  transition: all 0.15s;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+}
+.nav-item:hover { background: var(--bg3); color: var(--text); }
+.nav-item.active {
+  background: var(--accent-dim);
+  color: var(--accent2);
+  font-weight: 500;
+}
+.nav-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+.nav-item.active .nav-icon { opacity: 1; }
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 16px 12px;
+  border-top: 1px solid var(--border);
+}
+.date-chip {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  text-align: center;
+}
+
+/* MAIN */
+.main {
+  flex: 1;
+  height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--bg);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.page-title {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pill-btn {
+  padding: 7px 14px;
+  border-radius: 20px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text2);
+  font-size: 12px;
+  font-family: var(--body);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.pill-btn:hover { border-color: var(--accent); color: var(--accent2); }
+.pill-btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 500;
+}
+.pill-btn.primary:hover { background: #a800a8; }
+
+.content { padding: 28px; flex: 1; }
+
+/* PANELS */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* STAT CARDS */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.stat-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  cursor: default;
+  transition: border-color 0.2s;
+}
+.stat-card:hover { border-color: var(--border2); }
+.stat-num {
+  font-family: var(--display);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.stat-lbl {
+  font-size: 12px;
+  color: var(--text2);
+  font-family: var(--mono);
+  letter-spacing: 0.04em;
+}
+.stat-sub {
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+/* CARDS */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+.card-head {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.card-head h3 {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+.card-body { padding: 14px 18px; }
+
+/* BADGES */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 10px;
+  font-weight: 500;
+  font-family: var(--mono);
+  padding: 3px 9px;
+  border-radius: 20px;
+  letter-spacing: 0.04em;
+}
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+.badge-red { background: var(--red-bg); color: var(--red); }
+.badge-blue { background: var(--blue-bg); color: var(--blue); }
+.badge-purple { background: var(--purple-bg); color: var(--purple); }
+.badge-accent { background: var(--accent-dim); color: var(--accent2); }
+.badge-ghost { background: rgba(255,255,255,0.05); color: var(--text2); }
+
+/* TASKS */
+.task-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  group: true;
+}
+.task-row:last-child { border-bottom: none; }
+.chk-box {
+  width: 17px;
+  height: 17px;
+  min-width: 17px;
+  border-radius: 5px;
+  border: 1.5px solid var(--border2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1px;
+  transition: all 0.15s;
+  flex-shrink: 0;
+}
+.chk-box:hover { border-color: var(--accent); }
+.chk-box.done { background: var(--green-bg); border-color: var(--green); }
+.chk-box.done::after {
+  content: '';
+  display: block;
+  width: 9px;
+  height: 5px;
+  border-left: 1.5px solid var(--green);
+  border-bottom: 1.5px solid var(--green);
+  transform: rotate(-45deg) translateY(-1px);
+}
+.task-label {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.task-label.done { text-decoration: line-through; color: var(--text3); }
+.task-meta { display: flex; gap: 6px; align-items: center; margin-top: 3px; flex-wrap: wrap; }
+.task-actions { display: flex; gap: 6px; opacity: 0; transition: opacity 0.15s; }
+.task-row:hover .task-actions { opacity: 1; }
+.icon-btn {
+  background: none;
+  border: none;
+  color: var(--text3);
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 11px;
+  transition: all 0.15s;
+}
+.icon-btn:hover { background: var(--bg4); color: var(--text); }
+
+/* INPUT */
+.field {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  color: var(--text);
+  font-size: 13px;
+  font-family: var(--body);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.field:focus { border-color: var(--accent); }
+.field::placeholder { color: var(--text3); }
+select.field { cursor: pointer; }
+textarea.field { resize: vertical; min-height: 80px; line-height: 1.6; }
+
+.input-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 12px;
+}
+.input-row .field { flex: 1; min-width: 140px; }
+
+/* TWO COL */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+
+/* PROGRESS BAR */
+.prog-wrap { margin-bottom: 12px; }
+.prog-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--text2); margin-bottom: 5px; }
+.prog-track { height: 5px; background: var(--bg4); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; border-radius: 3px; transition: width 0.5s ease; }
+
+/* HOST CARD */
+.host-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.host-item:last-child { border-bottom: none; }
+.avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-dim);
+  color: var(--accent2);
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  flex-shrink: 0;
+  border: 1px solid var(--accent-dim);
+}
+.host-name { font-size: 13px; font-weight: 500; }
+.host-sub { font-size: 11px; color: var(--text3); font-family: var(--mono); }
+
+/* NOTE CARD */
+.note-item {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+.note-item:hover { border-color: var(--border2); }
+.note-title { font-size: 13px; font-weight: 500; margin-bottom: 6px; font-family: var(--display); }
+.note-body { font-size: 12px; color: var(--text2); white-space: pre-wrap; line-height: 1.7; }
+.note-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+.note-date { font-size: 10px; color: var(--text3); font-family: var(--mono); }
+
+/* KANBAN */
+.kanban { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.kanban-col { background: var(--bg2); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; }
+.kanban-col-head {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kanban-col-title { font-size: 12px; font-weight: 600; font-family: var(--display); letter-spacing: 0.04em; }
+.kanban-body { padding: 12px; min-height: 120px; }
+.kanban-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 11px 13px;
+  margin-bottom: 8px;
+  cursor: default;
+  transition: border-color 0.15s;
+}
+.kanban-card:hover { border-color: var(--border2); }
+.kanban-card-title { font-size: 12px; font-weight: 500; line-height: 1.4; margin-bottom: 6px; }
+.kanban-card-meta { display: flex; gap: 5px; flex-wrap: wrap; }
+
+/* PIPELINE STAGES */
+.pipeline { display: flex; gap: 0; margin-bottom: 20px; overflow-x: auto; }
+.stage {
+  flex: 1;
+  min-width: 100px;
+  text-align: center;
+  padding: 10px 8px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-right: none;
+  position: relative;
+}
+.stage:first-child { border-radius: var(--radius) 0 0 var(--radius); }
+.stage:last-child { border-radius: 0 var(--radius) var(--radius) 0; border-right: 1px solid var(--border); }
+.stage-num { font-family: var(--display); font-size: 22px; font-weight: 700; }
+.stage-lbl { font-size: 10px; color: var(--text3); font-family: var(--mono); letter-spacing: 0.04em; margin-top: 2px; }
+
+/* DIVIDER */
+.divider { height: 1px; background: var(--border); margin: 18px 0; }
+
+/* EMPTY */
+.empty { text-align: center; padding: 32px 16px; color: var(--text3); font-size: 13px; }
+.empty-icon { font-size: 28px; margin-bottom: 8px; opacity: 0.4; }
+
+/* SECTION LABEL */
+.sec-lbl {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-bottom: 12px;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
+
+/* MODAL OVERLAY */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 100;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  width: 440px;
+  max-width: 95vw;
+}
+.modal h3 { font-family: var(--display); font-size: 16px; font-weight: 700; margin-bottom: 16px; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+/* BRAND CARD */
+.brand-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+}
+.brand-item:last-child { border-bottom: none; }
+.brand-logo-box {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  background: var(--bg4);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text2);
+  flex-shrink: 0;
+}
+
+/* REVENUE ROW */
+.rev-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+}
+.rev-row:last-child { border-bottom: none; }
+
+/* PULSE / LIVE SESSION */
+.session-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border);
+}
+.session-item:last-child { border-bottom: none; }
+.live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+.live-dot.done { background: var(--green); }
+.live-dot.upcoming { background: var(--amber); }
+
+/* TAGS */
+.pri-high { background: rgba(255,68,68,0.12); color: #ff7777; font-size: 10px; font-family: var(--mono); padding: 2px 7px; border-radius: 20px; }
+.pri-med { background: rgba(245,166,35,0.12); color: var(--amber); font-size: 10px; font-family: var(--mono); padding: 2px 7px; border-radius: 20px; }
+.pri-low { background: rgba(0,204,122,0.1); color: var(--green); font-size: 10px; font-family: var(--mono); padding: 2px 7px; border-radius: 20px; }
+
+/* ACCENT LINE */
+.accent-line { width: 32px; height: 2px; background: var(--accent); border-radius: 1px; margin-bottom: 12px; }
+
+/* SEARCH */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 8px 14px;
+  margin-bottom: 16px;
+}
+.search-bar input {
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text);
+  font-size: 13px;
+  font-family: var(--body);
+  flex: 1;
+}
+.search-bar input::placeholder { color: var(--text3); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="word">LIVELY</div>
+    <div class="sub">FOUNDER OS v1.0</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Overview</div>
+    <button class="nav-item active" onclick="switchTo('home',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="1" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg>
+      Dashboard
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Build</div>
+    <button class="nav-item" onclick="switchTo('tasks',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Tasks & Plan
+    </button>
+    <button class="nav-item" onclick="switchTo('kanban',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="2" width="4" height="12" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="6" y="2" width="4" height="8" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="11" y="2" width="4" height="10" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg>
+      Kanban Board
+    </button>
+    <button class="nav-item" onclick="switchTo('notes',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M3 2h10a1 1 0 011 1v9l-3 3H3a1 1 0 01-1-1V3a1 1 0 011-1z" stroke="currentColor" stroke-width="1.3"/><path d="M11 11v3l3-3h-3z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M4 6h8M4 9h5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Notes & Ideas
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Hosts</div>
+    <button class="nav-item" onclick="switchTo('hosts',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M2 14c0-3.314 2.686-5 6-5s6 1.686 6 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Host Pipeline
+    </button>
+    <button class="nav-item" onclick="switchTo('training',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M8 1L2 4v4c0 3.3 2.5 5.8 6 7 3.5-1.2 6-3.7 6-7V4L8 1z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+      Training
+    </button>
+    <button class="nav-item" onclick="switchTo('sessions',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2" fill="currentColor"/></svg>
+      Pulse Sessions
+    </button>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-label">Business</div>
+    <button class="nav-item" onclick="switchTo('brands',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><rect x="1" y="5" width="14" height="9" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M5 5V3.5a3 3 0 016 0V5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      Brands & LOIs
+    </button>
+    <button class="nav-item" onclick="switchTo('revenue',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><path d="M2 12L6 7l3 3 2-2 3-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Revenue
+    </button>
+    <button class="nav-item" onclick="switchTo('funding',this)">
+      <svg class="nav-icon" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 5v1.5m0 3V11m-1.5-5.5h2.25a1.25 1.25 0 010 2.5H7.5M8 8h1" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
+      Funding Tracker
+    </button>
+  </div>
+
+  <div class="sidebar-bottom">
+    <div class="date-chip" id="sidebar-date"></div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="page-title" id="page-title">Dashboard</div>
+    <div class="topbar-right">
+      <span id="progress-chip" style="font-family:var(--mono);font-size:11px;color:var(--text3)"></span>
+      <button class="pill-btn" onclick="openQuickAdd()">+ Quick add</button>
+    </div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+
+    <!-- HOME PANEL -->
+    <div class="panel active" id="panel-home">
+      <div class="stat-grid" id="home-stats"></div>
+      <div class="two-col">
+        <div>
+          <div class="sec-lbl">Pending tasks — high priority</div>
+          <div class="card">
+            <div class="card-body" id="home-tasks" style="padding:8px 16px"></div>
+          </div>
+        </div>
+        <div>
+          <div class="sec-lbl">Host pipeline</div>
+          <div class="card">
+            <div class="card-body" style="padding:8px 16px" id="home-hosts"></div>
+          </div>
+          <div class="sec-lbl" style="margin-top:16px">Recent notes</div>
+          <div id="home-notes"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TASKS PANEL -->
+    <div class="panel" id="panel-tasks">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3>Add task</h3></div>
+        <div class="card-body">
+          <div class="input-row">
+            <input class="field" id="t-text" placeholder="What needs to be done?" style="flex:3">
+            <select class="field" id="t-cat">
+              <option>Immediate</option><option>Hiring</option><option>Training</option>
+              <option>Product</option><option>Business</option><option>Marketing</option><option>Other</option>
+            </select>
+            <select class="field" id="t-pri">
+              <option value="high">High</option><option value="med">Medium</option><option value="low">Low</option>
+            </select>
+            <button class="pill-btn primary" onclick="addTask()">Add</button>
+          </div>
+        </div>
+      </div>
+      <div id="task-list-wrap"></div>
+    </div>
+
+    <!-- KANBAN PANEL -->
+    <div class="panel" id="panel-kanban">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3>Add to board</h3></div>
+        <div class="card-body">
+          <div class="input-row">
+            <input class="field" id="kb-text" placeholder="Card title..." style="flex:3">
+            <select class="field" id="kb-col">
+              <option value="todo">To Do</option><option value="doing">In Progress</option><option value="done">Done</option>
+            </select>
+            <select class="field" id="kb-tag">
+              <option>Product</option><option>Hiring</option><option>Marketing</option><option>Business</option><option>Training</option>
+            </select>
+            <button class="pill-btn primary" onclick="addKanban()">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="kanban" id="kanban-board"></div>
+    </div>
+
+    <!-- NOTES PANEL -->
+    <div class="panel" id="panel-notes">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3>New note</h3></div>
+        <div class="card-body">
+          <input class="field" id="n-title" placeholder="Title..." style="margin-bottom:8px">
+          <textarea class="field" id="n-body" placeholder="Write anything — ideas, decisions, observations, brand conversations..."></textarea>
+          <div class="input-row" style="justify-content:flex-end;margin-top:8px">
+            <select class="field" id="n-tag" style="max-width:160px">
+              <option>Idea</option><option>Decision</option><option>Brand</option><option>Host</option><option>Product</option><option>Funding</option>
+            </select>
+            <button class="pill-btn primary" onclick="addNote()">Save note</button>
+          </div>
+        </div>
+      </div>
+      <div id="notes-list"></div>
+    </div>
+
+    <!-- HOSTS PANEL -->
+    <div class="panel" id="panel-hosts">
+      <div class="pipeline" id="host-pipeline-stages"></div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3>Add host</h3></div>
+        <div class="card-body">
+          <div class="input-row">
+            <input class="field" id="h-name" placeholder="Full name">
+            <input class="field" id="h-niche" placeholder="Niche (fashion, beauty...)">
+            <input class="field" id="h-city" placeholder="City">
+            <select class="field" id="h-status">
+              <option>Applied</option><option>Screening</option><option>Trainee</option>
+              <option>Certified</option><option>Anchor</option><option>Rejected</option>
+            </select>
+            <button class="pill-btn primary" onclick="addHost()">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>All hosts</h3><span class="badge badge-ghost" id="host-count-badge">0</span></div>
+        <div class="card-body" style="padding:8px 16px" id="host-list"></div>
+      </div>
+    </div>
+
+    <!-- TRAINING PANEL -->
+    <div class="panel" id="panel-training">
+      <div class="two-col" style="margin-bottom:14px">
+        <div class="card"><div class="card-head"><h3>Module progress</h3></div>
+          <div class="card-body" id="mod-progress"></div>
+        </div>
+        <div class="card"><div class="card-head"><h3>Certification checklist</h3></div>
+          <div class="card-body" style="padding:8px 16px" id="cert-list"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Add training item</h3></div>
+        <div class="card-body">
+          <div class="input-row">
+            <input class="field" id="tr-text" placeholder="Training task..." style="flex:3">
+            <select class="field" id="tr-mod">
+              <option value="1">Module 1 — Foundations</option>
+              <option value="2">Module 2 — Camera</option>
+              <option value="3">Module 3 — Selling</option>
+              <option value="4">Module 4 — Brand</option>
+            </select>
+            <button class="pill-btn primary" onclick="addTrainItem()">Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SESSIONS PANEL -->
+    <div class="panel" id="panel-sessions">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3>Log a Pulse session</h3></div>
+        <div class="card-body">
+          <div class="input-row">
+            <input class="field" id="s-brand" placeholder="Brand name">
+            <input class="field" id="s-host" placeholder="Host name">
+            <input class="field" id="s-date" type="date">
+            <input class="field" id="s-gmv" placeholder="GMV (₹)" type="number">
+            <select class="field" id="s-status">
+              <option value="upcoming">Upcoming</option><option value="live">Live now</option><option value="done">Completed</option>
+            </select>
+            <button class="pill-btn primary" onclick="addSession()">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="stat-grid" id="session-stats"></div>
+      <div class="card">
+        <div class="card-head"><h3>All sessions</h3></div>
+        <div class="card-body" style="padding:8px 16px" id="session-list"></div>
+      </div>
+    </div>
+
+    <!-- BRANDS PANEL -->
+    <div class="panel" id="panel-brands">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3>Add brand</h3></div>
+        <div class="card-body">
+          <div class="input-row">
+            <input class="field" id="br-name" placeholder="Brand name">
+            <input class="field" id="br-cat" placeholder="Category (fashion, beauty...)">
+            <input class="field" id="br-contact" placeholder="Contact person">
+            <select class="field" id="br-status">
+              <option>Prospecting</option><option>Pitched</option><option>LOI Sent</option>
+              <option>LOI Signed</option><option>Active</option><option>Paused</option>
+            </select>
+            <button class="pill-btn primary" onclick="addBrand()">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Brand pipeline</h3><span class="badge badge-ghost" id="brand-count-badge">0</span></div>
+        <div class="card-body" style="padding:8px 16px" id="brand-list"></div>
+      </div>
+    </div>
+
+    <!-- REVENUE PANEL -->
+    <div class="panel" id="panel-revenue">
+      <div class="stat-grid" id="rev-stats"></div>
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3>Log revenue entry</h3></div>
+        <div class="card-body">
+          <div class="input-row">
+            <input class="field" id="rv-brand" placeholder="Brand name">
+            <input class="field" id="rv-gmv" placeholder="Session GMV (₹)" type="number">
+            <input class="field" id="rv-comm" placeholder="Commission % (default 10)" type="number" value="10">
+            <input class="field" id="rv-date" type="date">
+            <button class="pill-btn primary" onclick="addRevenue()">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Revenue log</h3></div>
+        <div class="card-body" style="padding:8px 16px" id="rev-list"></div>
+      </div>
+    </div>
+
+    <!-- FUNDING PANEL -->
+    <div class="panel" id="panel-funding">
+      <div class="card" style="margin-bottom:16px">
+        <div class="card-head"><h3>Add funding opportunity</h3></div>
+        <div class="card-body">
+          <div class="input-row">
+            <input class="field" id="f-name" placeholder="Grant / VC name">
+            <input class="field" id="f-type" placeholder="Type (grant, angel, VC...)">
+            <input class="field" id="f-amount" placeholder="Target amount (₹)">
+            <select class="field" id="f-status">
+              <option>Researching</option><option>To Apply</option><option>Applied</option>
+              <option>In Review</option><option>Approved</option><option>Rejected</option>
+            </select>
+            <button class="pill-btn primary" onclick="addFunding()">Add</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Funding pipeline</h3></div>
+        <div class="card-body" style="padding:8px 16px" id="funding-list"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- QUICK ADD MODAL -->
+<div class="modal-overlay" id="quick-modal">
+  <div class="modal">
+    <h3>Quick add task</h3>
+    <input class="field" id="qa-text" placeholder="What needs to be done?" style="margin-bottom:10px">
+    <div style="display:flex;gap:8px">
+      <select class="field" id="qa-cat">
+        <option>Immediate</option><option>Hiring</option><option>Training</option>
+        <option>Product</option><option>Business</option><option>Marketing</option>
+      </select>
+      <select class="field" id="qa-pri">
+        <option value="high">High priority</option><option value="med">Medium</option><option value="low">Low</option>
+      </select>
+    </div>
+    <div class="modal-footer">
+      <button class="pill-btn" onclick="closeModal()">Cancel</button>
+      <button class="pill-btn primary" onclick="quickAddTask()">Add task</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var S = {
+  tasks: [
+    {id:1,text:'Post host casting call on @lively.is.here',cat:'Marketing',pri:'high',done:false},
+    {id:2,text:'Build host application page on golively.in',cat:'Product',pri:'high',done:false},
+    {id:3,text:'Hire 2 trainee hosts before first brand LOI',cat:'Hiring',pri:'high',done:false},
+    {id:4,text:'Write LIVELY Host Playbook PDF',cat:'Training',pri:'high',done:false},
+    {id:5,text:'Finish YC application',cat:'Business',pri:'high',done:false},
+    {id:6,text:'Apply DPIIT registration',cat:'Business',pri:'high',done:false},
+    {id:7,text:'Apply AWS + Google + Microsoft cloud credits',cat:'Business',pri:'med',done:false},
+    {id:8,text:'Get 5 brand LOIs',cat:'Business',pri:'high',done:false},
+    {id:9,text:'Complete Figma home screen design',cat:'Product',pri:'med',done:false},
+    {id:10,text:'Build brand landing page on golively.in',cat:'Product',pri:'med',done:false},
+    {id:11,text:'Auth screens (login + signup)',cat:'Product',pri:'med',done:false},
+    {id:12,text:'Drops feed — full screen vertical video',cat:'Product',pri:'med',done:false},
+    {id:13,text:'Supabase schema for full app',cat:'Product',pri:'med',done:false},
+    {id:14,text:'Pre-live hype page',cat:'Product',pri:'low',done:false},
+    {id:15,text:'Host performance scorecard sheet',cat:'Training',pri:'med',done:false},
+    {id:16,text:'Pitch deck',cat:'Business',pri:'med',done:false},
+  ],
+  hosts: [],
+  trainItems: [
+    {id:1,mod:1,text:'What is live commerce — intro',done:false},
+    {id:2,mod:1,text:'LIVELY vocabulary (Drops, Haul, Scout, Pulse)',done:false},
+    {id:3,mod:1,text:'Brand tone + on-camera dos and don\'ts',done:false},
+    {id:4,mod:2,text:'Lighting, framing, audio setup',done:false},
+    {id:5,mod:2,text:'Product demo technique practice',done:false},
+    {id:6,mod:2,text:'Reading live chat in real time',done:false},
+    {id:7,mod:2,text:'Handling trolls + dead air',done:false},
+    {id:8,mod:3,text:'FOMO triggers + flash sale language',done:false},
+    {id:9,mod:3,text:'Bundle upsell + Add-to-Haul CTAs',done:false},
+    {id:10,mod:4,text:'Reading brand briefs',done:false},
+    {id:11,mod:4,text:'Coordinating with brand team backstage',done:false},
+  ],
+  kanban: [
+    {id:1,text:'Instagram casting call post',col:'todo',tag:'Marketing'},
+    {id:2,text:'Host application form',col:'todo',tag:'Product'},
+    {id:3,text:'LIVELY Host Playbook PDF',col:'todo',tag:'Training'},
+    {id:4,text:'YC application final review',col:'doing',tag:'Business'},
+    {id:5,text:'Figma home screen',col:'doing',tag:'Product'},
+    {id:6,text:'golively.in live',col:'done',tag:'Product'},
+    {id:7,text:'Supabase tables setup',col:'done',tag:'Product'},
+  ],
+  notes: [],
+  sessions: [],
+  brands: [
+    {id:1,name:'Zaya',cat:'Fashion',contact:'',status:'Prospecting'},
+    {id:2,name:'Nykaa D2C',cat:'Beauty',contact:'',status:'Prospecting'},
+    {id:3,name:'Mamaearth',cat:'Skincare',contact:'',status:'Prospecting'},
+  ],
+  revenue: [],
+  funding: [
+    {id:1,name:'SISFS',type:'Grant',amount:'₹25L',status:'Researching'},
+    {id:2,name:'MeitY Startup Hub',type:'Grant',amount:'₹10L',status:'To Apply'},
+    {id:3,name:'NASSCOM 10K Startups',type:'Program',amount:'—',status:'To Apply'},
+    {id:4,name:'100X.VC',type:'VC',amount:'₹50L',status:'Researching'},
+    {id:5,name:'Antler India',type:'VC',amount:'₹50L',status:'Researching'},
+    {id:6,name:'AWS Activate',type:'Credits',amount:'$5K',status:'To Apply'},
+    {id:7,name:'Google for Startups',type:'Credits',amount:'$2K',status:'To Apply'},
+    {id:8,name:'DPIIT Registration',type:'Legal',amount:'—',status:'To Apply'},
+  ],
+  _tid:17,_hid:1,_trid:12,_kid:8,_nid:1,_sid:1,_bid:4,_rid:1,_fid:9
+};
+
+function save(){try{localStorage.setItem('lively_os',JSON.stringify(S));}catch(e){}}
+function load(){try{var d=localStorage.getItem('lively_os');if(d){var p=JSON.parse(d);if(p.tasks)S=p;}}catch(e){}}
+load();
+
+// DATE
+var now = new Date();
+document.getElementById('sidebar-date').textContent = now.toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+document.querySelectorAll('input[type=date]').forEach(function(el){el.value=now.toISOString().split('T')[0];});
+
+// NAV
+function switchTo(name, el) {
+  document.querySelectorAll('.nav-item').forEach(function(n){n.classList.remove('active');});
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  el.classList.add('active');
+  document.getElementById('panel-'+name).classList.add('active');
+  var titles = {home:'Dashboard',tasks:'Tasks & Plan',kanban:'Kanban Board',notes:'Notes & Ideas',hosts:'Host Pipeline',training:'Training',sessions:'Pulse Sessions',brands:'Brands & LOIs',revenue:'Revenue',funding:'Funding Tracker'};
+  document.getElementById('page-title').textContent = titles[name]||name;
+  renderAll();
+}
+
+// QUICK ADD
+function openQuickAdd(){document.getElementById('quick-modal').classList.add('open');document.getElementById('qa-text').focus();}
+function closeModal(){document.getElementById('quick-modal').classList.remove('open');}
+document.getElementById('quick-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+function quickAddTask(){
+  var txt=document.getElementById('qa-text').value.trim();
+  if(!txt)return;
+  S.tasks.push({id:S._tid++,text:txt,cat:document.getElementById('qa-cat').value,pri:document.getElementById('qa-pri').value,done:false});
+  document.getElementById('qa-text').value='';
+  closeModal(); save(); renderAll();
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape')closeModal();});
+
+// HELPERS
+function priTag(p){return '<span class="pri-'+(p||'low')+'">'+(p==='high'?'High':p==='med'?'Med':'Low')+'</span>';}
+function statusBadge(s){
+  var m={'Applied':'badge-ghost','Screening':'badge-amber','Trainee':'badge-amber','Certified':'badge-green','Anchor':'badge-accent','Rejected':'badge-red','Prospecting':'badge-ghost','Pitched':'badge-blue','LOI Sent':'badge-amber','LOI Signed':'badge-green','Active':'badge-green','Paused':'badge-ghost','To Apply':'badge-amber','Researching':'badge-ghost','In Review':'badge-blue','Approved':'badge-green','upcoming':'badge-amber','live':'badge-red','done':'badge-green','Completed':'badge-green'};
+  return '<span class="badge '+(m[s]||'badge-ghost')+'">'+s+'</span>';
+}
+function initials(name){return name.split(' ').map(function(w){return w[0];}).join('').toUpperCase().slice(0,2);}
+function fmtMoney(n){return '₹'+Number(n).toLocaleString('en-IN');}
+
+// TASKS
+function addTask(){
+  var txt=document.getElementById('t-text').value.trim();
+  if(!txt)return;
+  S.tasks.push({id:S._tid++,text:txt,cat:document.getElementById('t-cat').value,pri:document.getElementById('t-pri').value,done:false});
+  document.getElementById('t-text').value=''; save(); renderAll();
+}
+document.getElementById('t-text').addEventListener('keydown',function(e){if(e.key==='Enter')addTask();});
+
+function toggleTask(id){var t=S.tasks.find(function(x){return x.id===id;});if(t){t.done=!t.done;save();renderAll();}}
+function deleteTask(id){S.tasks=S.tasks.filter(function(x){return x.id!==id;});save();renderAll();}
+
+function renderTasks(){
+  var cats=['Immediate','Hiring','Training','Product','Business','Marketing','Other'];
+  var g={};cats.forEach(function(c){g[c]=[];});
+  S.tasks.forEach(function(t){if(!g[t.cat])g[t.cat]=[];g[t.cat].push(t);});
+  var html='';
+  cats.forEach(function(cat){
+    var items=g[cat];if(!items||!items.length)return;
+    var done=items.filter(function(t){return t.done;}).length;
+    html+='<div class="card"><div class="card-head"><h3>'+cat+'</h3><span class="badge badge-ghost">'+done+'/'+items.length+'</span></div><div class="card-body" style="padding:8px 16px">';
+    items.forEach(function(t){
+      html+='<div class="task-row"><div class="chk-box'+(t.done?' done':'')+'" onclick="toggleTask('+t.id+')"></div>';
+      html+='<div style="flex:1"><div class="task-label'+(t.done?' done':'')+'">'+priTag(t.pri)+' '+t.text+'</div></div>';
+      html+='<div class="task-actions"><button class="icon-btn" onclick="deleteTask('+t.id+')">remove</button></div></div>';
+    });
+    html+='</div></div>';
+  });
+  if(!S.tasks.length)html='<div class="empty"><div class="empty-icon">✓</div>No tasks yet</div>';
+  document.getElementById('task-list-wrap').innerHTML=html;
+}
+
+// KANBAN
+function addKanban(){
+  var txt=document.getElementById('kb-text').value.trim();
+  if(!txt)return;
+  S.kanban.push({id:S._kid++,text:txt,col:document.getElementById('kb-col').value,tag:document.getElementById('kb-tag').value});
+  document.getElementById('kb-text').value=''; save(); renderAll();
+}
+document.getElementById('kb-text').addEventListener('keydown',function(e){if(e.key==='Enter')addKanban();});
+function moveKanban(id,col){var k=S.kanban.find(function(x){return x.id===id;});if(k){k.col=col;save();renderAll();}}
+function deleteKanban(id){S.kanban=S.kanban.filter(function(x){return x.id!==id;});save();renderAll();}
+
+function renderKanban(){
+  var cols=[{key:'todo',label:'To Do',badge:'badge-ghost'},{key:'doing',label:'In Progress',badge:'badge-amber'},{key:'done',label:'Done',badge:'badge-green'}];
+  var html='';
+  cols.forEach(function(col){
+    var items=S.kanban.filter(function(k){return k.col===col.key;});
+    html+='<div class="kanban-col"><div class="kanban-col-head"><span class="kanban-col-title">'+col.label+'</span><span class="badge '+col.badge+'">'+items.length+'</span></div><div class="kanban-body">';
+    items.forEach(function(k){
+      html+='<div class="kanban-card"><div class="kanban-card-title">'+k.text+'</div><div class="kanban-card-meta"><span class="badge badge-ghost" style="font-size:10px">'+k.tag+'</span>';
+      if(col.key!=='todo')html+='<button class="icon-btn" onclick="moveKanban('+k.id+',\'todo\')" style="font-size:10px">← back</button>';
+      if(col.key==='todo')html+='<button class="icon-btn" onclick="moveKanban('+k.id+',\'doing\')" style="font-size:10px">→ start</button>';
+      if(col.key==='doing')html+='<button class="icon-btn" onclick="moveKanban('+k.id+',\'done\')" style="font-size:10px">→ done</button>';
+      html+='<button class="icon-btn" onclick="deleteKanban('+k.id+')" style="font-size:10px">✕</button>';
+      html+='</div></div>';
+    });
+    if(!items.length)html+='<div style="text-align:center;padding:20px;color:var(--text3);font-size:12px">Empty</div>';
+    html+='</div></div>';
+  });
+  document.getElementById('kanban-board').innerHTML=html;
+}
+
+// NOTES
+function addNote(){
+  var body=document.getElementById('n-body').value.trim();
+  if(!body)return;
+  var title=document.getElementById('n-title').value.trim()||'Note';
+  S.notes.push({id:S._nid++,title:title,body:body,tag:document.getElementById('n-tag').value,date:new Date().toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})});
+  document.getElementById('n-title').value='';document.getElementById('n-body').value='';
+  save();renderAll();
+}
+function deleteNote(id){S.notes=S.notes.filter(function(x){return x.id!==id;});save();renderAll();}
+
+function renderNotes(){
+  var el=document.getElementById('notes-list');
+  if(!S.notes.length){el.innerHTML='<div class="empty"><div class="empty-icon">📝</div>No notes yet</div>';return;}
+  el.innerHTML=S.notes.slice().reverse().map(function(n){
+    var tagMap={'Idea':'badge-purple','Decision':'badge-blue','Brand':'badge-accent','Host':'badge-green','Product':'badge-amber','Funding':'badge-red'};
+    return '<div class="note-item"><div class="note-title">'+n.title+'</div><div class="note-body">'+escHtml(n.body)+'</div><div class="note-footer"><div><span class="badge '+(tagMap[n.tag]||'badge-ghost')+'">'+n.tag+'</span></div><div style="display:flex;align-items:center;gap:8px"><span class="note-date">'+n.date+'</span><button class="icon-btn" onclick="deleteNote('+n.id+')">delete</button></div></div></div>';
+  }).join('');
+}
+
+function escHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+
+// HOSTS
+function addHost(){
+  var name=document.getElementById('h-name').value.trim();
+  if(!name)return;
+  S.hosts.push({id:S._hid++,name:name,niche:document.getElementById('h-niche').value.trim()||'General',city:document.getElementById('h-city').value.trim()||'',status:document.getElementById('h-status').value,sessions:0,rating:0});
+  document.getElementById('h-name').value='';document.getElementById('h-niche').value='';document.getElementById('h-city').value='';
+  save();renderAll();
+}
+document.getElementById('h-name').addEventListener('keydown',function(e){if(e.key==='Enter')addHost();});
+function changeHostStatus(id,val){var h=S.hosts.find(function(x){return x.id===id;});if(h){h.status=val;save();renderAll();}}
+function deleteHost(id){S.hosts=S.hosts.filter(function(x){return x.id!==id;});save();renderAll();}
+
+function renderHosts(){
+  var stages=['Applied','Screening','Trainee','Certified','Anchor'];
+  var stageHtml=stages.map(function(s){
+    var c=S.hosts.filter(function(h){return h.status===s;}).length;
+    return '<div class="stage"><div class="stage-num">'+c+'</div><div class="stage-lbl">'+s+'</div></div>';
+  }).join('');
+  document.getElementById('host-pipeline-stages').innerHTML=stageHtml;
+  document.getElementById('host-count-badge').textContent=S.hosts.length+' host'+(S.hosts.length===1?'':'s');
+  var listEl=document.getElementById('host-list');
+  if(!S.hosts.length){listEl.innerHTML='<div class="empty">No hosts yet — add your first one above</div>';return;}
+  listEl.innerHTML=S.hosts.map(function(h){
+    return '<div class="host-item"><div class="avatar">'+initials(h.name)+'</div><div style="flex:1"><div class="host-name">'+h.name+'</div><div class="host-sub">'+h.niche+(h.city?' · '+h.city:'')+'</div></div>'+statusBadge(h.status)+'<select onchange="changeHostStatus('+h.id+',this.value)" style="margin-left:8px;padding:5px 7px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-size:12px;outline:none"><option'+(h.status==='Applied'?' selected':'')+'>Applied</option><option'+(h.status==='Screening'?' selected':'')+'>Screening</option><option'+(h.status==='Trainee'?' selected':'')+'>Trainee</option><option'+(h.status==='Certified'?' selected':'')+'>Certified</option><option'+(h.status==='Anchor'?' selected':'')+'>Anchor</option><option'+(h.status==='Rejected'?' selected':'')+'>Rejected</option></select><button class="icon-btn" style="margin-left:6px" onclick="deleteHost('+h.id+')">remove</button></div>';
+  }).join('');
+}
+
+// TRAINING
+function addTrainItem(){
+  var txt=document.getElementById('tr-text').value.trim();
+  if(!txt)return;
+  S.trainItems.push({id:S._trid++,mod:parseInt(document.getElementById('tr-mod').value),text:txt,done:false});
+  document.getElementById('tr-text').value=''; save(); renderAll();
+}
+document.getElementById('tr-text').addEventListener('keydown',function(e){if(e.key==='Enter')addTrainItem();});
+function toggleTrain(id){var t=S.trainItems.find(function(x){return x.id===id;});if(t){t.done=!t.done;save();renderAll();}}
+function deleteTrain(id){S.trainItems=S.trainItems.filter(function(x){return x.id!==id;});save();renderAll();}
+
+function renderTraining(){
+  var mods=[{n:1,lbl:'Module 1 — Foundations',color:'#00cc7a'},{n:2,lbl:'Module 2 — Camera',color:'#4488ff'},{n:3,lbl:'Module 3 — Selling',color:'#D85A30'},{n:4,lbl:'Module 4 — Brand',color:'#9966ff'}];
+  var progHtml='';
+  mods.forEach(function(m){
+    var items=S.trainItems.filter(function(t){return t.mod===m.n;});
+    var done=items.filter(function(t){return t.done;}).length;
+    var pct=items.length?Math.round(done/items.length*100):0;
+    progHtml+='<div class="prog-wrap"><div class="prog-label"><span style="font-size:12px">'+m.lbl+'</span><span style="font-family:var(--mono);font-size:11px">'+pct+'%</span></div><div class="prog-track"><div class="prog-fill" style="width:'+pct+'%;background:'+m.color+'"></div></div></div>';
+  });
+  document.getElementById('mod-progress').innerHTML=progHtml;
+  var certHtml='';
+  S.trainItems.forEach(function(t){
+    certHtml+='<div class="task-row"><div class="chk-box'+(t.done?' done':'')+'" onclick="toggleTrain('+t.id+')"></div><div class="task-label'+(t.done?' done':'')+'" style="font-size:12px">'+t.text+'</div><div class="task-actions"><button class="icon-btn" onclick="deleteTrain('+t.id+')">✕</button></div></div>';
+  });
+  document.getElementById('cert-list').innerHTML=certHtml||'<div class="empty">No training items</div>';
+}
+
+// SESSIONS
+function addSession(){
+  var brand=document.getElementById('s-brand').value.trim();
+  if(!brand)return;
+  var gmv=parseFloat(document.getElementById('s-gmv').value)||0;
+  S.sessions.push({id:S._sid++,brand:brand,host:document.getElementById('s-host').value.trim(),date:document.getElementById('s-date').value,gmv:gmv,commission:Math.round(gmv*0.1),status:document.getElementById('s-status').value});
+  document.getElementById('s-brand').value='';document.getElementById('s-host').value='';document.getElementById('s-gmv').value='';
+  save();renderAll();
+}
+document.getElementById('s-brand').addEventListener('keydown',function(e){if(e.key==='Enter')addSession();});
+function deleteSession(id){S.sessions=S.sessions.filter(function(x){return x.id!==id;});save();renderAll();}
+
+function renderSessions(){
+  var totalGMV=S.sessions.reduce(function(a,s){return a+s.gmv;},0);
+  var totalComm=S.sessions.reduce(function(a,s){return a+s.commission;},0);
+  var done=S.sessions.filter(function(s){return s.status==='done'||s.status==='Completed';}).length;
+  document.getElementById('session-stats').innerHTML='<div class="stat-card"><div class="stat-num" style="color:var(--accent2)">'+S.sessions.length+'</div><div class="stat-lbl">Total sessions</div></div><div class="stat-card"><div class="stat-num" style="color:var(--green)">'+done+'</div><div class="stat-lbl">Completed</div></div><div class="stat-card"><div class="stat-num" style="font-size:18px">'+fmtMoney(totalGMV)+'</div><div class="stat-lbl">Total GMV</div></div><div class="stat-card"><div class="stat-num" style="font-size:18px;color:var(--green)">'+fmtMoney(totalComm)+'</div><div class="stat-lbl">LIVELY earnings (10%)</div></div>';
+  var el=document.getElementById('session-list');
+  if(!S.sessions.length){el.innerHTML='<div class="empty">No sessions logged yet</div>';return;}
+  el.innerHTML=S.sessions.slice().reverse().map(function(s){
+    var dotCls=s.status==='live'?'live-dot':s.status==='done'||s.status==='Completed'?'live-dot done':'live-dot upcoming';
+    return '<div class="session-item"><div class="'+dotCls+'"></div><div style="flex:1"><div style="font-size:13px;font-weight:500">'+s.brand+'</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono)">'+(s.host||'No host assigned')+' · '+(s.date||'No date')+'</div></div>'+statusBadge(s.status)+(s.gmv?'<span style="font-size:13px;margin-left:12px;font-family:var(--mono)">'+fmtMoney(s.gmv)+'</span>':'')+'<button class="icon-btn" style="margin-left:8px" onclick="deleteSession('+s.id+')">remove</button></div>';
+  }).join('');
+}
+
+// BRANDS
+function addBrand(){
+  var name=document.getElementById('br-name').value.trim();
+  if(!name)return;
+  S.brands.push({id:S._bid++,name:name,cat:document.getElementById('br-cat').value.trim(),contact:document.getElementById('br-contact').value.trim(),status:document.getElementById('br-status').value});
+  document.getElementById('br-name').value='';document.getElementById('br-cat').value='';document.getElementById('br-contact').value='';
+  save();renderAll();
+}
+document.getElementById('br-name').addEventListener('keydown',function(e){if(e.key==='Enter')addBrand();});
+function changeBrandStatus(id,val){var b=S.brands.find(function(x){return x.id===id;});if(b){b.status=val;save();renderAll();}}
+function deleteBrand(id){S.brands=S.brands.filter(function(x){return x.id!==id;});save();renderAll();}
+
+function renderBrands(){
+  document.getElementById('brand-count-badge').textContent=S.brands.length+' brand'+(S.brands.length===1?'':'s');
+  var el=document.getElementById('brand-list');
+  if(!S.brands.length){el.innerHTML='<div class="empty">No brands yet — start prospecting</div>';return;}
+  el.innerHTML=S.brands.map(function(b){
+    return '<div class="brand-item"><div class="brand-logo-box">'+b.name.slice(0,2).toUpperCase()+'</div><div style="flex:1"><div style="font-size:13px;font-weight:500">'+b.name+'</div><div style="font-size:11px;color:var(--text3);font-family:var(--mono)">'+(b.cat||'—')+(b.contact?' · '+b.contact:'')+'</div></div>'+statusBadge(b.status)+'<select onchange="changeBrandStatus('+b.id+',this.value)" style="margin-left:8px;padding:5px 7px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-size:12px;outline:none"><option>Prospecting</option><option>Pitched</option><option>LOI Sent</option><option>LOI Signed</option><option>Active</option><option>Paused</option></select><button class="icon-btn" style="margin-left:6px" onclick="deleteBrand('+b.id+')">remove</button></div>';
+  }).join('');
+}
+
+// REVENUE
+function addRevenue(){
+  var brand=document.getElementById('rv-brand').value.trim();
+  var gmv=parseFloat(document.getElementById('rv-gmv').value)||0;
+  if(!brand||!gmv)return;
+  var comm=parseFloat(document.getElementById('rv-comm').value)||10;
+  var earned=Math.round(gmv*(comm/100));
+  S.revenue.push({id:S._rid++,brand:brand,gmv:gmv,comm:comm,earned:earned,date:document.getElementById('rv-date').value});
+  document.getElementById('rv-brand').value='';document.getElementById('rv-gmv').value='';
+  save();renderAll();
+}
+document.getElementById('rv-brand').addEventListener('keydown',function(e){if(e.key==='Enter')addRevenue();});
+function deleteRevenue(id){S.revenue=S.revenue.filter(function(x){return x.id!==id;});save();renderAll();}
+
+function renderRevenue(){
+  var totalGMV=S.revenue.reduce(function(a,r){return a+r.gmv;},0);
+  var totalEarned=S.revenue.reduce(function(a,r){return a+r.earned;},0);
+  document.getElementById('rev-stats').innerHTML='<div class="stat-card"><div class="stat-num" style="font-size:20px">'+fmtMoney(totalGMV)+'</div><div class="stat-lbl">Total GMV facilitated</div></div><div class="stat-card"><div class="stat-num" style="font-size:20px;color:var(--green)">'+fmtMoney(totalEarned)+'</div><div class="stat-lbl">LIVELY revenue earned</div></div><div class="stat-card"><div class="stat-num">'+S.revenue.length+'</div><div class="stat-lbl">Sessions billed</div></div><div class="stat-card"><div class="stat-num" style="font-size:20px">'+(S.revenue.length?fmtMoney(Math.round(totalGMV/S.revenue.length)):'₹0')+'</div><div class="stat-lbl">Avg session GMV</div></div>';
+  var el=document.getElementById('rev-list');
+  if(!S.revenue.length){el.innerHTML='<div class="empty">No revenue logged yet</div>';return;}
+  el.innerHTML=S.revenue.slice().reverse().map(function(r){
+    return '<div class="rev-row"><div style="flex:1"><span style="font-weight:500">'+r.brand+'</span><span style="color:var(--text3);font-family:var(--mono);font-size:11px;margin-left:8px">'+r.date+'</span></div><span style="color:var(--text2);font-family:var(--mono)">GMV '+fmtMoney(r.gmv)+'</span><span style="color:var(--green);font-family:var(--mono);margin-left:16px">+'+fmtMoney(r.earned)+'</span><button class="icon-btn" style="margin-left:8px" onclick="deleteRevenue('+r.id+')">remove</button></div>';
+  }).join('');
+}
+
+// FUNDING
+function addFunding(){
+  var name=document.getElementById('f-name').value.trim();
+  if(!name)return;
+  S.funding.push({id:S._fid++,name:name,type:document.getElementById('f-type').value.trim(),amount:document.getElementById('f-amount').value.trim(),status:document.getElementById('f-status').value});
+  document.getElementById('f-name').value='';document.getElementById('f-type').value='';document.getElementById('f-amount').value='';
+  save();renderAll();
+}
+document.getElementById('f-name').addEventListener('keydown',function(e){if(e.key==='Enter')addFunding();});
+function changeFundingStatus(id,val){var f=S.funding.find(function(x){return x.id===id;});if(f){f.status=val;save();renderAll();}}
+function deleteFunding(id){S.funding=S.funding.filter(function(x){return x.id!==id;});save();renderAll();}
+
+function renderFunding(){
+  var el=document.getElementById('funding-list');
+  if(!S.funding.length){el.innerHTML='<div class="empty">No funding opportunities tracked</div>';return;}
+  el.innerHTML=S.funding.map(function(f){
+    return '<div class="rev-row"><div style="flex:1"><span style="font-weight:500">'+f.name+'</span><span style="color:var(--text3);font-family:var(--mono);font-size:11px;margin-left:8px">'+f.type+'</span></div><span style="color:var(--text2);font-family:var(--mono);font-size:12px">'+f.amount+'</span>'+statusBadge(f.status)+'<select onchange="changeFundingStatus('+f.id+',this.value)" style="margin-left:8px;padding:5px 7px;border-radius:6px;border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-size:12px;outline:none"><option>Researching</option><option>To Apply</option><option>Applied</option><option>In Review</option><option>Approved</option><option>Rejected</option></select><button class="icon-btn" style="margin-left:6px" onclick="deleteFunding('+f.id+')">remove</button></div>';
+  }).join('');
+}
+
+// HOME
+function renderHome(){
+  var totalTasks=S.tasks.length;
+  var doneTasks=S.tasks.filter(function(t){return t.done;}).length;
+  var pct=totalTasks?Math.round(doneTasks/totalTasks*100):0;
+  var activHosts=S.hosts.filter(function(h){return h.status==='Certified'||h.status==='Anchor';}).length;
+  var lois=S.brands.filter(function(b){return b.status==='LOI Signed'||b.status==='Active';}).length;
+  var totalGMV=S.revenue.reduce(function(a,r){return a+r.gmv;},0);
+  document.getElementById('home-stats').innerHTML='<div class="stat-card"><div class="stat-num" style="color:var(--accent2)">'+pct+'%</div><div class="stat-lbl">Overall progress</div><div class="stat-sub" style="color:var(--text3);font-size:11px">'+doneTasks+'/'+totalTasks+' tasks done</div></div><div class="stat-card"><div class="stat-num">'+S.hosts.length+'</div><div class="stat-lbl">Hosts in pipeline</div><div class="stat-sub" style="color:var(--green)">'+activHosts+' certified</div></div><div class="stat-card"><div class="stat-num">'+lois+'</div><div class="stat-lbl">LOIs signed</div><div class="stat-sub" style="color:var(--text3)">of '+S.brands.length+' brands tracked</div></div><div class="stat-card"><div class="stat-num" style="font-size:18px">'+(totalGMV?fmtMoney(totalGMV):'₹0')+'</div><div class="stat-lbl">GMV facilitated</div></div>';
+  document.getElementById('progress-chip').textContent=pct+'% complete';
+
+  // high priority tasks
+  var hp=S.tasks.filter(function(t){return !t.done&&t.pri==='high';}).slice(0,6);
+  document.getElementById('home-tasks').innerHTML=hp.length?hp.map(function(t){
+    return '<div class="task-row"><div class="chk-box'+(t.done?' done':'')+'" onclick="toggleTask('+t.id+')"></div><div class="task-label">'+t.text+'</div><span class="badge badge-ghost" style="font-size:10px">'+t.cat+'</span></div>';
+  }).join(''):'<div class="empty" style="padding:16px">All high priority tasks done!</div>';
+
+  // hosts
+  var hostHtml=S.hosts.length?S.hosts.slice(0,5).map(function(h){
+    return '<div class="host-item"><div class="avatar">'+initials(h.name)+'</div><div class="host-info"><div class="host-name">'+h.name+'</div><div class="host-sub">'+h.niche+'</div></div>'+statusBadge(h.status)+'</div>';
+  }).join(''):'<div class="empty" style="padding:16px;font-size:12px">No hosts yet</div>';
+  document.getElementById('home-hosts').innerHTML=hostHtml;
+
+  // recent notes
+  var recentNotes=S.notes.slice(-2).reverse();
+  document.getElementById('home-notes').innerHTML=recentNotes.length?recentNotes.map(function(n){
+    return '<div class="note-item"><div class="note-title">'+n.title+'</div><div class="note-body" style="font-size:12px;max-height:48px;overflow:hidden">'+escHtml(n.body)+'</div></div>';
+  }).join(''):'';
+}
+
+function renderAll(){
+  renderHome();renderTasks();renderKanban();renderNotes();renderHosts();renderTraining();renderSessions();renderBrands();renderRevenue();renderFunding();
+}
+renderAll();
+</script>
+</body>
+</html>
